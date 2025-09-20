@@ -1,11 +1,12 @@
 ﻿using MyConsoleApp.Models;
 using MyConsoleApp.Services;
+using MyConsoleApp.Utils;
 
 class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Добро пожаловать в приложение C#!");
+        Logger.LogInfo("Приложение запущено");
 
         var userService = new UserService();
 
@@ -15,10 +16,15 @@ class Program
         userService.AddUser(user1);
         userService.AddUser(user2);
 
+        Logger.LogInfo($"Добавлено {userService.GetAllUsers().Count} пользователей");
+
         Console.WriteLine("Список пользователей:");
         foreach (var user in userService.GetAllUsers())
         {
             Console.WriteLine(user.ToString());
         }
+
+        Logger.LogInfo("Приложение завершено");
     }
 }
+
